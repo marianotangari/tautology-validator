@@ -21,7 +21,7 @@ public class Validator {
 
     public static boolean validate(Node root) {
 
-        // Fixed list, each element represent the truth values of the four valid propositional variables (p, q, r, s)
+        // Fixed list, each element represents the truth values of the four valid propositional variables (p, q, r, s)
         List<Boolean> values = new ArrayList<>(List.of(false, false, false, false));
 
         return validate(root, values, 0);
