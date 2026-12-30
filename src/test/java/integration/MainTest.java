@@ -41,8 +41,6 @@ public class MainTest {
         );
 
         for (String tautology : tautologies) {
-
-            System.out.println(tautology);
             var res = mainFlow(tautology);
 
             assertTrue(res, "Assertion failed with proposition: " + tautology);
@@ -85,7 +83,7 @@ public class MainTest {
 
     @Test
     public void testSyntaxErrors() {
-        List<String> invalidExpressions = List.of(
+        List<String> invalidSyntaxExpressions = List.of(
             "",
             "p &",
             "| p",
@@ -108,8 +106,19 @@ public class MainTest {
             "("
         );
 
-        for (String exp : invalidExpressions) {
+        List<String> invalidTokenExpressions = List.of(
+            "p + q",
+            "p => q",
+            "x",
+            "p < q"
+        );
+
+        for (String exp : invalidSyntaxExpressions) {
             Assertions.assertThrows(IllegalStateException.class, () -> mainFlow(exp), "Assertion failed with proposition: " + exp);
+        }
+
+        for (String exp : invalidTokenExpressions) {
+            Assertions.assertThrows(IllegalArgumentException.class, () -> mainFlow(exp), "Assertion failed with proposition: " + exp);
         }
     }
 
