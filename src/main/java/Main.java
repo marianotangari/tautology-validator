@@ -22,11 +22,11 @@ void main() {
 
     IO.println(banner);
 
+    Scanner sc = new Scanner(System.in);
+
     while (true) {
 
         IO.print("Enter your proposition: ");
-
-        Scanner sc = new Scanner(System.in);
 
         String input = sc.nextLine();
 

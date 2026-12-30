@@ -80,7 +80,7 @@ public class Validator {
 
     private static boolean evaluate(Node root, boolean left, boolean right) {
         return switch (root) {
-            case BiconditionalNode _ -> !left || right;
+            case BiconditionalNode _ -> left == right;
             case ConditionalNode _ -> !(left && !right);
             case OrNode _ -> left || right;
             case AndNode _ -> left && right;
