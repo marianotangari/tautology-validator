@@ -11,7 +11,7 @@ import parser.ast.BinaryNode.OrNode;
 import parser.ast.Node;
 import parser.ast.UnaryNode;
 import parser.ast.UnaryNode.NotNode;
-import parser.ast.UnaryNode.VariableNode;
+import parser.ast.VariableNode;
 import static scanner.VariableToken.P_VAR;
 import static scanner.VariableToken.Q_VAR;
 import static scanner.VariableToken.R_VAR;

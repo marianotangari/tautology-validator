@@ -1,7 +1,5 @@
 package parser.ast;
 
-import scanner.Token;
-
 public class UnaryNode implements Node {
 
     private final Node child;
@@ -23,23 +21,6 @@ public class UnaryNode implements Node {
 
         public NotNode(final Node child) {
             super(child);
-        }
-    }
-    public static class VariableNode implements Node {
-
-        private final Token variable;
-
-        @Override
-        public String toString() {
-            return getClass().getSimpleName() + "(" + variable.toString() + ")";
-        }
-
-        public VariableNode(Token variable) {
-            this.variable = variable;
-        }
-
-        public Token getVariable() {
-            return variable;
         }
     }
 }

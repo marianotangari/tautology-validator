@@ -8,7 +8,7 @@ import parser.ast.BinaryNode.ConditionalNode;
 import parser.ast.BinaryNode.OrNode;
 import parser.ast.Node;
 import parser.ast.UnaryNode.NotNode;
-import parser.ast.UnaryNode.VariableNode;
+import parser.ast.VariableNode;
 import scanner.Token;
 import static scanner.OperationToken.AND;
 import static scanner.OperationToken.BICONDITIONAL;
@@ -53,12 +53,11 @@ public class Parser {
 
             return new BiconditionalNode(left, right);
 
-        } else {
-
-            tokens.previous();
-
-            return left;
         }
+
+        tokens.previous();
+
+        return left;
     }
 
     private static Node conditional(final ListIterator<Token> tokens) {
@@ -77,12 +76,11 @@ public class Parser {
 
             return new ConditionalNode(left, right);
 
-        } else {
-
-            tokens.previous();
-
-            return left;
         }
+
+        tokens.previous();
+
+        return left;
     }
 
     private static Node or(final ListIterator<Token> tokens) {
@@ -101,12 +99,11 @@ public class Parser {
 
             return new OrNode(left, right);
 
-        } else {
-
-            tokens.previous();
-
-            return left;
         }
+
+        tokens.previous();
+
+        return left;
     }
 
     private static Node and(final ListIterator<Token> tokens) {
@@ -125,12 +122,11 @@ public class Parser {
 
             return new AndNode(left, right);
 
-        } else {
-
-            tokens.previous();
-
-            return left;
         }
+
+        tokens.previous();
+
+        return left;
     }
 
     private static Node not(final ListIterator<Token> tokens) {
