@@ -86,6 +86,7 @@ public class MainTest {
     @Test
     public void testSyntaxErrors() {
         List<String> invalidExpressions = List.of(
+            "",
             "p &",
             "| p",
             "p ->",

@@ -28,6 +28,11 @@ public class Parser {
     private Parser() {}
 
     public static Node expression(ListIterator<Token> tokens) {
+
+        if (!tokens.hasNext()) {
+            throw new IllegalStateException("Syntax Error: Empty expression");
+        }
+
         var ast = biconditional(tokens);
 
         if (tokens.hasNext()) {

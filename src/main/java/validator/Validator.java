@@ -19,6 +19,8 @@ import static scanner.VariableToken.S_VAR;
 
 public class Validator {
 
+    private Validator() {}
+
     public static boolean validate(Node root) {
 
         // Fixed list, each element represents the truth values of the four valid propositional variables (p, q, r, s)
