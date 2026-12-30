@@ -76,7 +76,9 @@ public class Parser {
             var right = conditional(tokens);
 
             return new ConditionalNode(left, right);
-        } {
+
+        } else {
+
             tokens.previous();
 
             return left;
